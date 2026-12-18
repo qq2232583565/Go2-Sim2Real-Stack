@@ -1,0 +1,16 @@
+# Build & Python artifacts
+build/
+.venv/
+__pycache__/
+*.pyc
+*.o
+*.so
+*.a
+
+# Generated experiment outputs
+stage1_inference_core/pd_intuition/output/
+
+# Editor & OS
+.vscode/
+.idea/
+.DS_Store
