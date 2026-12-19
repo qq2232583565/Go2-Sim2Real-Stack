@@ -7,8 +7,10 @@ __pycache__/
 *.so
 *.a
 
-# Generated experiment outputs
+# Generated experiment outputs & third-party SDKs
 stage1_inference_core/pd_intuition/output/
+stage1_inference_core/model_export/models/
+third_party/
 
 # Editor & OS
 .vscode/
