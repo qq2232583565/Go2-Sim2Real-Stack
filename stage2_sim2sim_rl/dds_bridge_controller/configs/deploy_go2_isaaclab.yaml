@@ -1,0 +1,38 @@
+# 对齐宇树官方 unitree_rl_lab (Isaac Lab) Go2 45维盲走策略的部署配置
+# 云端 4090 训出 policy_baseline.onnx / policy_dr.onnx 后直接配合本配置加载
+
+name: "go2_isaaclab_velocity_45d"
+model_path: "../rl_training_configs/exported_models/policy_dr.onnx"
+
+# Isaac Lab Go2 USD 广度优先关节顺序 -> Unitree SDK2 顺序 (FR, FL, RR, RL)
+# 策略顺序: FL_hip, FR_hip, RL_hip, RR_hip, FL_thigh, FR_thigh, RL_thigh, RR_thigh, FL_calf, FR_calf, RL_calf, RR_calf
+# 注意：导出时请对照云端 export 脚本打印出的 joint_ids_map，若有差异改这一行即可，无需重编译 C++！
+joint_ids_map: [3, 0, 9, 6, 4, 1, 10, 7, 5, 2, 11, 8]
+
+# 默认站立关节角度（按 SDK2 顺序 FR/FL/RR/RL，对齐 UNITREE_GO2_CFG）
+default_joint_pos_sdk: [
+  -0.1, 0.8, -1.5,   # FR: hip, thigh, calf
+   0.1, 0.8, -1.5,   # FL: hip, thigh, calf
+  -0.1, 1.0, -1.5,   # RR: hip, thigh, calf
+   0.1, 1.0, -1.5    # RL: hip, thigh, calf
+]
+
+# 45 维观测缩放（严格对齐 unitree_rl_lab velocity_env_cfg.py）
+obs_scales:
+  ang_vel: 0.2
+  cmd: [1.0, 1.0, 1.0]
+  dof_pos: 1.0
+  dof_vel: 0.05
+
+control:
+  stand_kp: 45.0
+  stand_kd: 3.0
+  policy_kp: 25.0
+  policy_kd: 0.5
+  damping_kd: 3.5
+  action_scale: 0.25
+  action_clip: 10.0
+
+safety:
+  max_tilt_deg: 49.0
+  state_timeout_ms: 200

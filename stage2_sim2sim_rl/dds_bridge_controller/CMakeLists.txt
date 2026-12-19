@@ -7,10 +7,11 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 set(REPO_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../..")
 set(ORT_ROOT "${REPO_ROOT}/third_party/onnxruntime")
-set(UNITREE_SDK2_ROOT "${REPO_ROOT}/third_party/unitree_sdk2_install")
+set(UNITREE_SDK2_DIR "${REPO_ROOT}/third_party/unitree_sdk2_install")
 
-list(APPEND CMAKE_PREFIX_PATH "${UNITREE_SDK2_ROOT}/lib/cmake")
+list(APPEND CMAKE_PREFIX_PATH "${UNITREE_SDK2_DIR}/lib/cmake")
 find_package(unitree_sdk2 REQUIRED)
+find_package(yaml-cpp REQUIRED)
 
 # 直接复用阶段 1 (v0.1) 的 PolicyRunner 源码，构建同口径推理库
 add_library(go2_policy_runner STATIC
@@ -34,9 +35,10 @@ target_include_directories(go2_dds_controller PRIVATE
 target_link_libraries(go2_dds_controller PRIVATE
   go2_policy_runner
   unitree_sdk2
+  yaml-cpp
   pthread
 )
 target_compile_options(go2_dds_controller PRIVATE -Wall -Wextra -O2)
 set_target_properties(go2_dds_controller PROPERTIES
-  BUILD_RPATH "${ORT_ROOT}/lib;${UNITREE_SDK2_ROOT}/lib"
+  BUILD_RPATH "${ORT_ROOT}/lib;${UNITREE_SDK2_DIR}/lib"
 )

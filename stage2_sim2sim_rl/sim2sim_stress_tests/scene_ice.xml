@@ -1,0 +1,31 @@
+<mujoco model="go2 ice stress test scene">
+  <!-- 复用 unitree_mujoco 官方 Go2 模型（运行时将本文件软链至 unitree_robots/go2/scene_ice.xml） -->
+  <include file="go2.xml"/>
+
+  <statistic center="0 0 0.1" extent="0.8"/>
+
+  <visual>
+    <headlight diffuse="0.7 0.75 0.8" ambient="0.35 0.4 0.45" specular="0.2 0.2 0.2"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="-130" elevation="-20"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.35 0.55 0.78" rgb2="0.05 0.1 0.18" width="512" height="3072"/>
+    <!-- 浅冰蓝棋盘格地面，3D 窗口中一眼可辨当前处于冰面压测场景 -->
+    <texture type="2d" name="iceplane" builtin="checker" mark="edge"
+      rgb1="0.72 0.86 0.96" rgb2="0.60 0.78 0.92" markrgb="0.92 0.97 1.0" width="300" height="300"/>
+    <material name="iceplane" texture="iceplane" texuniform="true" texrepeat="5 5" reflectance="0.45"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0 0 2.0" dir="0 0 -1" directional="true"/>
+    <!--
+      关键物理细节：
+      go2.xml 中足底默认 friction="0.4"，MuJoCo 碰撞默认取两物体摩擦的较大值 max(0.25, 0.4)=0.4！
+      必须给冰面设置 priority="1"，才能强制让接触摩擦真正生效为 0.25（滑动摩擦 0.25）。
+    -->
+    <geom name="floor" size="0 0 0.05" type="plane" material="iceplane"
+      friction="0.25 0.005 0.0001" priority="1" condim="3"/>
+  </worldbody>
+</mujoco>

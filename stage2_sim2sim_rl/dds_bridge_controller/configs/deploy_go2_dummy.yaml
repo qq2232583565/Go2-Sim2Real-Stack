@@ -1,0 +1,33 @@
+# 本地占位模型 (v0.1 go2_policy_dummy.onnx) 联调配置，便于随时验通闭环与压测日志
+
+name: "go2_dummy_smoke_45d"
+model_path: "../../stage1_inference_core/model_export/models/go2_policy_dummy.onnx"
+
+# 恒等映射（SDK2 原生顺序 FR, FL, RR, RL）
+joint_ids_map: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+
+default_joint_pos_sdk: [
+  -0.1, 0.8, -1.5,
+   0.1, 0.8, -1.5,
+  -0.1, 1.0, -1.5,
+   0.1, 1.0, -1.5
+]
+
+obs_scales:
+  ang_vel: 0.2
+  cmd: [1.0, 1.0, 1.0]
+  dof_pos: 1.0
+  dof_vel: 0.05
+
+control:
+  stand_kp: 45.0
+  stand_kd: 3.0
+  policy_kp: 25.0
+  policy_kd: 0.5
+  damping_kd: 3.5
+  action_scale: 0.25
+  action_clip: 10.0
+
+safety:
+  max_tilt_deg: 49.0
+  state_timeout_ms: 200

@@ -10,6 +10,8 @@ __pycache__/
 # Generated experiment outputs & third-party SDKs
 stage1_inference_core/pd_intuition/output/
 stage1_inference_core/model_export/models/
+stage2_sim2sim_rl/sim2sim_stress_tests/logs/
+stage2_sim2sim_rl/rl_training_configs/exported_models/
 third_party/
 
 # Editor & OS
